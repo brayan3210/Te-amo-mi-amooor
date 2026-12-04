@@ -35,11 +35,11 @@ assets/
   audio/           aquí va la carta a voz (carta.mp3)
 ```
 
-## Agregar el audio
+## Carta a voz
 
-Guardar el archivo como `assets/audio/carta.mp3`. Mientras no exista, la página funciona en modo vista previa (las fotos avanzan solas cada 5 segundos).
+El audio está en `assets/audio/carta.mp3` (MP3 mono 64 kbps, convertido desde la nota de voz para que suene también en iPhone). Si el archivo faltara, la página funciona en modo vista previa (las fotos avanzan solas cada 5 segundos).
 
-Con el audio, cada foto dura `duración del audio / número de fotos` (entre 4 y 12 segundos, ajustable en `js/config.js`).
+Cada foto dura `duración del audio / número de fotos` (entre 4 y 16 segundos, ajustable en `js/config.js`), así la última foto coincide con el final de la voz.
 
 ## Ver en local
 

@@ -5,8 +5,12 @@
   'use strict';
 
   Regalo.config = Object.freeze({
-    /** Segundos que dura cada foto en el modo recuerdos mientras suena la voz. */
-    secondsPerPhoto: Object.freeze({ min: 4, max: 12 }),
+    /**
+     * Segundos por foto en el modo recuerdos: duración de la voz / número de fotos,
+     * dentro de este rango. Con la carta de 6:21 cada foto dura ~14.7 s y la última
+     * ("Te amo") coincide con el final del audio.
+     */
+    secondsPerPhoto: Object.freeze({ min: 4, max: 16 }),
     /** Duración por foto cuando aún no hay audio (vista previa). */
     previewSecondsPerPhoto: 5,
     /** Fotos apiladas a la vez en el collage del modo recuerdos. */
