@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Design tokens
+   Paleta y tipografía sugeridas por ui-ux-pro-max:
+   "Romantic pink + elegant gold" · Great Vibes / Cormorant Infant
+   ========================================================================== */
+
+:root {
+  /* Primitivos de color */
+  --rose-50: #fdf2f8;
+  --rose-100: #fce7f3;
+  --rose-200: #fbcfe8;
+  --rose-300: #f9a8d4;
+  --rose-400: #f472b6;
+  --rose-600: #db2777;
+  --rose-700: #be185d;
+  --rose-900: #831843;
+
+  --wine-950: #16040d;
+  --wine-900: #240818;
+  --wine-800: #3a0d27;
+  --wine-700: #521536;
+
+  --gold-200: #f8e7c2;
+  --gold-300: #f3d9a4;
+  --gold-400: #e7c27d;
+  --gold-700: #a16207;
+
+  --cream: #fffaf4;
+  --white: #ffffff;
+
+  /* Semánticos */
+  --color-bg: var(--rose-50);
+  --color-surface: var(--cream);
+  --color-text: var(--rose-900);
+  --color-text-soft: #8f2f5f;
+  --color-primary: var(--rose-600);
+  --color-primary-strong: var(--rose-700);
+  --color-accent: var(--gold-700);
+  --color-border: var(--rose-200);
+  --color-ring: var(--rose-600);
+
+  --color-dark: var(--wine-900);
+  --color-on-dark: #fff1f6;
+  --color-on-dark-soft: rgb(255 241 246 / 0.78);
+  --color-gold-on-dark: var(--gold-300);
+
+  --gradient-gold: linear-gradient(100deg, var(--gold-400) 0%, var(--gold-200) 45%, var(--gold-400) 60%, #d9a95b 100%);
+  --gradient-night: radial-gradient(120% 90% at 80% 10%, var(--wine-700) 0%, transparent 55%),
+    radial-gradient(90% 70% at 10% 90%, #4a0f2f 0%, transparent 60%),
+    linear-gradient(180deg, var(--wine-900) 0%, var(--wine-950) 100%);
+
+  /* Tipografía */
+  --font-script: "Great Vibes", "Segoe Script", cursive;
+  --font-serif: "Cormorant Infant", "Cormorant Garamond", Georgia, serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+
+  --text-sm: 1rem;
+  --text-base: 1.1875rem;
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-2xl: clamp(2.6rem, 1.8rem + 4vw, 4.5rem);
+  --text-display: clamp(3.4rem, 1.6rem + 8vw, 8rem);
+
+  /* Espaciado (densidad 3/10: amplio) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --section-pad: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --container: 72rem;
+
+  /* Formas y profundidad (Soft UI Evolution) */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgb(131 24 67 / 0.06), 0 8px 24px -8px rgb(131 24 67 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(131 24 67 / 0.08), 0 22px 48px -16px rgb(131 24 67 / 0.35);
+  --shadow-photo: 0 1px 2px rgb(22 4 13 / 0.18), 0 18px 40px -14px rgb(22 4 13 / 0.55);
+  --shadow-glow-gold: 0 0 0 1px rgb(243 217 164 / 0.35), 0 10px 40px -10px rgb(231 194 125 / 0.65);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-slow: 700ms;
+  --dur-reveal: 1000ms;
+
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-mini-player: 40;
+  --z-progress: 50;
+  --z-gate: 100;
+}

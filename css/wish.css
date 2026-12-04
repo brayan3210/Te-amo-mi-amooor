@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Pide un deseo (torta con vela) + pie de página
+   ========================================================================== */
+
+.wish {
+  overflow: hidden;
+  color: var(--color-on-dark);
+  background: var(--gradient-night);
+  text-align: center;
+  isolation: isolate;
+}
+
+.wish .section-title {
+  color: var(--rose-200);
+}
+
+.wish__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wish__inner {
+  display: grid;
+  justify-items: center;
+}
+
+.wish__message {
+  max-width: 36rem;
+  min-height: 6rem;
+  margin-top: var(--space-4);
+  font-size: var(--text-xl);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-on-dark-soft);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.wish.is-blown .wish__message {
+  opacity: 1;
+  transform: none;
+  transition-delay: 500ms;
+}
+
+.wish__message strong {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 3rem;
+  color: var(--gold-300);
+}
+
+/* ---------- Torta ---------- */
+
+.cake {
+  position: relative;
+  width: 16rem;
+  height: 15.5rem;
+  margin-bottom: var(--space-4);
+  cursor: pointer;
+}
+
+.cake__plate,
+.cake__tier,
+.cake__candle {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.cake__plate {
+  bottom: 0;
+  width: 16rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--gold-200), var(--gold-400));
+  box-shadow: 0 14px 30px -8px rgb(0 0 0 / 0.55);
+}
+
+.cake__tier {
+  border-radius: 0.9rem 0.9rem 1.1rem 1.1rem;
+  box-shadow: inset 0 -10px 18px rgb(131 24 67 / 0.18);
+}
+
+.cake__tier::before {
+  /* cobertura que gotea */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.1rem;
+  border-radius: 0.9rem 0.9rem 0 0;
+  background: radial-gradient(circle at 50% 0, var(--frosting) 0 0.55rem, transparent 0.6rem) 0 0 / 1.15rem 1.1rem repeat-x;
+}
+
+.cake__tier::after {
+  /* perlitas */
+  content: "";
+  position: absolute;
+  inset: auto 0.6rem 0.7rem;
+  height: 0.5rem;
+  background: radial-gradient(circle, var(--pearl) 0 0.2rem, transparent 0.24rem) 0 0 / 1rem 0.5rem repeat-x;
+}
+
+.cake__tier--bottom {
+  --frosting: var(--cream);
+  --pearl: var(--white);
+  bottom: 0.65rem;
+  width: 13.5rem;
+  height: 5.4rem;
+  background: linear-gradient(180deg, var(--rose-300), var(--rose-400));
+}
+
+.cake__tier--top {
+  --frosting: var(--gold-300);
+  --pearl: var(--rose-300);
+  bottom: 5.9rem;
+  width: 9.25rem;
+  height: 4.1rem;
+  background: linear-gradient(180deg, var(--cream), #fde1ec);
+}
+
+.cake__candle {
+  bottom: 9.95rem;
+  width: 0.8rem;
+  height: 3rem;
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, var(--white) 0 6px, var(--rose-400) 6px 12px);
+}
+
+.cake__candle::before {
+  /* mecha */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 0.5rem;
+  background: #3b2a22;
+  translate: -50% 0;
+}
+
+.cake__flame {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.3rem);
+  width: 1.15rem;
+  height: 1.9rem;
+  margin-left: -0.575rem;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 72%, #fff 0 16%, #ffeaa8 30%, #ffb44d 58%, rgb(255 120 60 / 0) 76%);
+  box-shadow: 0 0 24px 8px rgb(255 190 110 / 0.45), 0 0 70px 26px rgb(255 170 90 / 0.18);
+  transform-origin: 50% 90%;
+  animation: flicker 1.4s var(--ease-in-out) infinite alternate;
+  transition: transform 450ms var(--ease-out), opacity 450ms var(--ease-out);
+}
+
+.cake__smoke {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.4rem);
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  filter: blur(4px);
+  opacity: 0;
+}
+
+.wish.is-blown .cake__flame {
+  animation: none;
+  opacity: 0;
+  transform: scale(0.1);
+}
+
+.wish.is-blown .cake__smoke {
+  animation: smoke 2s var(--ease-out) forwards;
+}
+
+@keyframes flicker {
+  0% {
+    transform: rotate(-2deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(2deg) scaleY(1.08);
+  }
+  100% {
+    transform: rotate(-1deg) scaleY(0.94);
+  }
+}
+
+@keyframes smoke {
+  from {
+    opacity: 0.8;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5rem) translateX(0.8rem) scale(3.5);
+  }
+}
+
+/* ---------- Pie de página ---------- */
+
+.footer {
+  padding-block: var(--space-6) max(var(--space-5), env(safe-area-inset-bottom));
+  color: var(--color-on-dark);
+  background: var(--wine-950);
+  text-align: center;
+}
+
+.footer__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.footer__heart {
+  width: 2rem;
+  height: 2rem;
+  color: var(--rose-400);
+  animation: heartbeat 1.6s var(--ease-in-out) infinite;
+}
+
+.footer__thanks {
+  max-width: 36rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.footer__sign {
+  font-style: italic;
+  color: var(--color-on-dark-soft);
+}
+
+.footer__sign span {
+  display: block;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 2.6rem;
+  line-height: 1.2;
+  color: var(--gold-300);
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-on-dark-soft);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer__top:hover {
+  color: var(--gold-300);
+}
+
+.footer__top svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@keyframes heartbeat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.18);
+  }
+}

@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Hero: "Feliz cumpleaños, mi amor" + collage de polaroids
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(5rem, 4rem + 4vw, 7rem) clamp(5rem, 4rem + 3vw, 6rem);
+  overflow: hidden;
+  color: var(--color-on-dark);
+  background: var(--gradient-night);
+  isolation: isolate;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__layout {
+  display: grid;
+  gap: clamp(2.5rem, 1rem + 5vw, 5rem);
+  align-items: center;
+}
+
+.hero__content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.hero__title {
+  display: grid;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 0.6rem + 9vw, 5.5rem);
+  line-height: 1.05;
+  outline: none;
+}
+
+.hero__line {
+  padding: 0.08em 0.12em 0.18em;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 28px rgb(231 194 125 / 0.3));
+}
+
+.hero__line--accent {
+  background: linear-gradient(100deg, var(--rose-300), var(--rose-100) 50%, var(--rose-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 6px 28px rgb(244 114 182 / 0.35));
+}
+
+.hero__lead {
+  max-width: 30rem;
+  font-size: var(--text-xl);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-on-dark-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Collage de polaroids ---------- */
+
+.hero__collage {
+  position: relative;
+  width: min(100%, 34rem);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+
+.snap {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--z, 1);
+  width: var(--w);
+  transform: rotate(var(--rot));
+  translate: calc(var(--px, 0) * var(--depth, 1) * 1px) calc(var(--py, 0) * var(--depth, 1) * 1px);
+  transition: translate 600ms var(--ease-out);
+}
+
+.snap img {
+  aspect-ratio: 4 / 5;
+}
+
+.snap--landscape img {
+  aspect-ratio: 4 / 3;
+}
+
+.snap .tape {
+  top: -0.7rem;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -4deg;
+}
+
+/* ---------- Indicador de scroll ---------- */
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  color: var(--gold-300);
+  translate: -50% 0;
+  animation: nudge 2.4s var(--ease-in-out) infinite;
+}
+
+.scroll-cue svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* ---------- Coreografía de entrada (tras abrir el sobre) ---------- */
+
+.js .hero__line {
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+
+.js .hero__eyebrow,
+.js .hero__lead,
+.js .hero__actions,
+.js .snap {
+  opacity: 0;
+}
+
+.is-ready .hero__line {
+  animation: write-in 2s var(--ease-out) forwards;
+}
+
+.is-ready .hero__line--accent {
+  animation-delay: 900ms;
+}
+
+.is-ready .hero__eyebrow {
+  animation: fade-up var(--dur-reveal) var(--ease-out) 150ms forwards;
+}
+
+.is-ready .hero__lead {
+  animation: fade-up var(--dur-reveal) var(--ease-out) 1700ms forwards;
+}
+
+.is-ready .hero__actions {
+  animation: fade-up var(--dur-reveal) var(--ease-out) 2000ms forwards;
+}
+
+.is-ready .snap {
+  animation: snap-in 1100ms var(--ease-spring) forwards;
+  animation-delay: calc(400ms + var(--i) * 160ms);
+}
+
+@keyframes write-in {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes snap-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(0deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--rot));
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Escritorio ---------- */
+
+@media (min-width: 960px) {
+  .hero__layout {
+    width: min(100% - 4rem, 80rem);
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .hero__title {
+    font-size: clamp(4.5rem, 1.5rem + 4.6vw, 6.6rem);
+  }
+}
+
+@media (max-width: 959px) {
+  .hero__collage {
+    width: min(88%, 26rem);
+  }
+}
+
+/* Celular en horizontal: dos columnas para que todo quepa sin scroll */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 640px) {
+  .hero {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .hero__layout {
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .hero__content {
+    gap: var(--space-2);
+  }
+
+  .hero__title {
+    font-size: clamp(2.4rem, 11vh, 4rem);
+  }
+
+  .hero__lead {
+    font-size: 1.2rem;
+  }
+
+  .hero__collage {
+    width: min(100%, 78vh);
+  }
+}
+
+@media (min-width: 960px), (orientation: landscape) and (max-height: 540px) and (min-width: 640px) {
+  .hero__line {
+    white-space: nowrap;
+  }
+
+  .hero__content {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+}

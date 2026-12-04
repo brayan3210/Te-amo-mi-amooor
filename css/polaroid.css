@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Componente compartido: foto tipo polaroid
+   ========================================================================== */
+
+.polaroid {
+  --pad: clamp(0.5rem, 0.35rem + 0.7vw, 0.85rem);
+  display: block;
+  padding: var(--pad) var(--pad) 0;
+  background: #fffdf9;
+  border-radius: 4px;
+  box-shadow: var(--shadow-photo);
+}
+
+.polaroid img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--rose-100);
+}
+
+.polaroid__caption {
+  padding: 0.55rem 0.25rem 0.8rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  line-height: 1.15;
+  text-align: center;
+  color: #5b2140;
+}
+
+.polaroid--blank {
+  padding-bottom: calc(var(--pad) * 3);
+}
+
+/* Cinta adhesiva decorativa */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 5.5rem;
+  height: 1.6rem;
+  background: linear-gradient(90deg, rgb(251 207 232 / 0.85), rgb(249 168 212 / 0.75));
+  box-shadow: 0 1px 3px rgb(131 24 67 / 0.15);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+}
+
+.tape--gold {
+  background: linear-gradient(90deg, rgb(248 231 194 / 0.9), rgb(231 194 125 / 0.8));
+}
